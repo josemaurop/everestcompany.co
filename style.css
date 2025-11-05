@@ -1,0 +1,1024 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Colors */
+    --color-black: #000000;
+    --color-gold: #D4AF37;
+    --color-gold-light: #F4D03F;
+    --color-white: #2b2929;
+    --color-gray: #A6A6A6;
+    --color-dark-gray: #262626;
+    --color-card-bg: #0D0D0D;
+    --color-border: #262626;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, #D4AF37, #F4D03F);
+
+    /* Shadows */
+    --glow-gold: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.2);
+    --glow-gold-strong: 0 0 30px rgba(212, 175, 55, 0.6), 0 0 60px rgba(212, 175, 55, 0.3);
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-black);
+    color: var(--color-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section {
+    padding: 5rem 1rem;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.hero-title {
+    margin-bottom: 5rem;
+}
+
+.hero-subtitle {
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-family: 'Playfair Display', serif;
+    color: var(--color-gold)
+}
+
+.hero-revenue {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    color: var(--color-gold);
+    margin-bottom: 3rem;
+}
+
+
+.hero-section {
+    position: relative;
+
+    overflow: hidden;
+}
+
+#heroVideo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+
+
+/* O teu conteúdo de texto e botão */
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.8);
+
+    z-index: 0;
+}
+
+.scroll-button {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border: none;
+    color: var(--color-gold);
+    cursor: pointer;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    40% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+
+    60% {
+        transform: translateX(-50%) translateY(-5px);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-subtitle {
+        font-size: clamp(1.5rem, 5vw, 3rem);
+    }
+}
+
+/* Section Headers */
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: var(--color-gold);
+    margin-bottom: 1.5rem;
+}
+
+.section-description {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-gray);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Map Section */
+.map-section {
+    background: var(--color-black);
+}
+
+.map-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    aspect-ratio: 2/1;
+    margin: 0 auto;
+    background: rgba(38, 38, 38, 0.3);
+    border-radius: 1rem;
+    padding: 2rem;
+    border: 1px solid var(--color-border);
+}
+
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 10;
+}
+
+.marker-icon {
+    color: red;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.6));
+    transition: var(--transition-smooth);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.map-marker:hover .marker-icon {
+    transform: scale(1.5);
+}
+
+.marker-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 0.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-gold);
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.map-marker:hover .marker-tooltip {
+    opacity: 1;
+}
+
+.marker-city {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--color-gold);
+}
+
+.marker-country {
+    font-size: 0.75rem;
+    color: var(--color-gray);
+}
+
+@keyframes glow {
+    from {
+        filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.8));
+    }
+}
+
+/* -------------------------------------- */
+/* 13. SEÇÃO PERFORMANCE (DUAL COLUMN) */
+/* -------------------------------------- */
+
+.performance-section {
+    background-color: var(--color-bg-alt);
+    /* Cinza-escuro */
+}
+
+/* DOCUMENTAÇÃO: O Container Flex
+  Aqui está o 'display: flex' que pediu.
+  'gap' dá o espaço entre as colunas.
+*/
+.dual-column-layout {
+    display: flex;
+    justify-content: space-between;
+    gap: 60px;
+    /* Espaço entre as colunas */
+}
+
+/* Configuração de cada coluna */
+.column {
+    /* Cada coluna ocupará metade do espaço (menos o gap) */
+    flex-basis: calc(50% - 30px);
+    flex-grow: 1;
+}
+
+.column-title {
+    font-family: var(--font-headings);
+    color: var(--color-gold);
+    font-size: 28px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 15px;
+}
+
+/* --- Coluna da Esquerda (Nichos) --- */
+
+.niche-list {
+    list-style: none;
+    /* Remove os pontos da lista */
+    padding: 0;
+}
+
+.niche-list li {
+    font-size: 18px;
+    color: white;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    font-weight: 300;
+}
+
+/* Estilo do ícone dourado */
+.niche-list li i {
+    color: white;
+    font-size: 16px;
+    margin-right: 15px;
+    width: 20px;
+    /* Alinha os ícones */
+    text-align: center;
+}
+
+/* --- Coluna da Direita (Data Cards) --- */
+
+/* Usamos 'grid' aqui dentro para organizar os 3 cards */
+.data-cards-grid {
+    display: grid;
+    gap: 25px;
+}
+
+.data-card {
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 25px;
+    transition: border-color 0.3s ease;
+    color: #fff;
+}
+
+.data-card:hover {
+    border-color: var(--color-primary);
+}
+
+/* O número (dado dinâmico) */
+.data-card-number {
+    font-family: var(--font-headings);
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--color-primary);
+    /* Números em dourado */
+    line-height: 1.2;
+    margin: 0 0 10px 0;
+}
+
+/* O rótulo (descrição) */
+.data-card-label {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    font-weight: 400;
+    margin: 0;
+}
+
+
+/* --- Adaptação para telemóveis --- */
+@media (max-width: 768px) {
+
+    /* Em telemóveis, quebramos o flex
+       e colocamos as colunas uma em cima da outra */
+    .dual-column-layout {
+        flex-direction: column;
+        gap: 40px;
+    }
+}
+
+/* --- ESTILOS PARA O TICKER DE PLATAFORMAS --- */
+
+.platform-ticker-wrapper {
+    width: 100%;
+    overflow: hidden;
+    /* Esconde o conteúdo que transborda */
+    margin-top: 4rem;
+    /* Espaçamento do título */
+    padding: 1rem 0;
+    /* Espaçamento interno */
+    background-color: var(--color-dark-gray);
+    /* Fundo sutil */
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.platform-ticker {
+    display: flex;
+    width: fit-content;
+    animation: ticker-slide 30s linear infinite;
+}
+
+.ticker-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    color: white;
+    gap: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    font-family: 'Montserrat', sans-serif;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticker-item:last-of-type {
+    border-right: none;
+}
+
+.ticker-item i {
+    font-size: 2.2rem;
+}
+
+.ticker-item span {
+    color: white;
+}
+
+
+/* Animação Keyframes */
+@keyframes ticker-slide {
+    0% {
+        transform: translateX(0%);
+        /* Começa na posição normal */
+    }
+
+    100% {
+        /* Desliza para a esquerda pela largura de todos os itens originais.
+           Isto cria o efeito de loop infinito com a duplicação. */
+        transform: translateX(-50%);
+    }
+}
+
+
+/* Responsividade para ecrãs menores */
+@media (max-width: 768px) {
+    .ticker-item {
+        padding: 0.8rem 1.5rem;
+        font-size: 1.2rem;
+        gap: 0.8rem;
+    }
+
+    .ticker-item i {
+        font-size: 1.8rem;
+    }
+
+    .platform-ticker-wrapper {
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ticker-item {
+        padding: 0.6rem 1rem;
+        font-size: 1rem;
+        gap: 0.5rem;
+    }
+
+    .ticker-item i {
+        font-size: 1.5rem;
+    }
+}
+
+/* Badge Section */
+
+.badge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .badge-container {
+        flex-direction: row;
+        text-align: left;
+    }
+}
+
+.badge-3d {
+    width: 16rem;
+    height: 16rem;
+    perspective: 1000px;
+}
+
+.badge-content {
+    width: 100%;
+    height: 100%;
+    /* Isto diz ao CSS para tratar os filhos
+          (as faces) como objetos 3D.
+        */
+    transform-style: preserve-3d;
+    position: relative;
+    /* Base para as faces absolutas */
+
+    /* A animação de rotação infinita continua aqui.
+          Removemos 'glow' para não bugar a rotação.
+        */
+    animation: rotate3d 20s linear infinite;
+
+    /* AVISO: Removemos o 'background', 'padding', 'display: flex',
+          e 'box-shadow' daqui. Eles agora pertencem à FACE.
+        */
+}
+
+/* Animação de rotação (sem mudanças) */
+@keyframes rotate3d {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.badge-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    /* A cor dourada/gradiente está agora nas faces */
+    background: var(--gradient-gold, var(--color-primary));
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.4);
+}
+
+/* A Face da Frente (com o texto) */
+.badge-face-front {
+    /* Estilos que movivemos do .badge-content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+
+    z-index: 2;
+    /* (transform: rotateY(0deg); é o padrão) */
+}
+
+/* A Face de Trás (só a cor) */
+.badge-face-back {
+    z-index: 1;
+
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-trophy {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.badge-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--color-black);
+    line-height: 1.2;
+}
+
+.badge-text {
+    font-size: 0.875rem;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.badge-date {
+    font-size: 0.75rem;
+    color: rgba(0, 0, 0, 0.8);
+    margin-top: 0.5rem;
+}
+
+.badge-quote {
+    max-width: 600px;
+}
+
+.quote-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--color-gold);
+    text-shadow: var(--glow-gold);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.quote-subtext {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--color-gray);
+}
+
+/* Cases Section */
+.cases-section {
+    background: var(--color-black);
+}
+
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.case-card {
+    perspective: 1000px;
+    height: 16rem;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+.case-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.card-front {
+    background: var(--gradient-gold);
+    box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.card-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 0.5rem;
+}
+
+.card-label {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.card-back {
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-gold);
+    transform: rotateY(180deg);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.card-detail {
+    color: var(--color-gray);
+    text-align: center;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+    position: relative;
+    background: var(--color-black);
+    padding: 8rem 1rem;
+    overflow: hidden;
+}
+
+.cta-background {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, var(--color-black), rgba(38, 38, 38, 0.5), var(--color-black));
+    opacity: 0.8;
+}
+
+.cta-background::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1), transparent 50%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.cta-container {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+}
+
+.cta-content {
+    text-align: center;
+}
+
+.cta-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-family: 'Playfair Display', serif;
+    color: var(--color-gold);
+    text-shadow: var(--glow-gold-strong);
+    margin-bottom: 1.5rem;
+}
+
+.cta-description {
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--color-gray);
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+@media (min-width: 640px) {
+    .cta-form {
+        flex-direction: row;
+    }
+}
+
+.cta-input {
+    flex: 1;
+    height: 3.5rem;
+    padding: 0 1.5rem;
+    font-size: 1.125rem;
+    background: var(--color-card-bg);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition-smooth);
+}
+
+.cta-input:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.cta-button {
+    height: 3.5rem;
+    padding: 0 3rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    background: var(--gradient-gold);
+    color: var(--color-black);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+.cta-button:hover {
+    transform: scale(1.05);
+}
+
+.cta-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cta-note {
+    margin: 16px auto;
+    font-size: 0.875rem;
+    color: var(--color-gray);
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem 1.5rem;
+    background: var(--color-card-bg);
+    border: 1px solid var(--color-gold);
+    border-radius: 0.5rem;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.3s ease-out;
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast.error {
+    border-color: #dc2626;
+}
+
+.toast.success {
+    border-color: var(--color-gold);
+}
+
+/* Animations */
+.animate-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.animate-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section {
+        padding: 3rem 1rem;
+    }
+
+    .platforms-grid,
+    .cases-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container {
+        padding: 1rem;
+    }
+}
+
+.cta-form {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 1. O Wrapper que agrupa os campos */
+.form-fields-wrapper {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 20px;
+}
+
+/* 2. Os Grupos de Formulário (E-mail e Mensagem) */
+.cta-form .form-group {
+    position: relative;
+    margin-bottom: 0;
+    flex-basis: 50%;
+    flex-grow: 1;
+}
+
+
+.cta-form .cta-input {
+    width: 100%;
+    padding: 15px;
+
+    border: 1px solid #555;
+
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: var(--font-body);
+    background-color: var(--color-bg-alt);
+    color: white;
+
+    /* Adiciona transição para o 'box-shadow' */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-form .form-group label {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    color: #999;
+
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* A mágica do label flutuante (mantém-se) */
+.cta-form .cta-input:focus+label,
+.cta-form .cta-input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    color: white;
+    /* Dourado */
+    background-color: var(--color-bg-alt);
+    padding: 0 5px;
+}
+
+.cta-form .cta-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.cta-form .cta-input:-webkit-autofill,
+.cta-form .cta-input:-webkit-autofill:hover,
+.cta-form .cta-input:-webkit-autofill:focus,
+.cta-form .cta-input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--color-text) !important;
+
+
+    -webkit-box-shadow: 0 0 0 30px var(--color-bg-alt) inset !important;
+
+    border-color: #555 !important;
+}
+
+
+.cta-form textarea.cta-input {
+    height: 57px;
+    resize: none;
+    padding-top: 15px;
+}
+
+.cta-form .cta-button {
+    width: auto;
+    flex-shrink: 0;
+    cursor: pointer;
+    background-color: var(--color-primary);
+    color: var(--color-dark);
+    padding: 18px 35px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid var(--color-primary);
+    height: 57px;
+}
+
+.cta-form .cta-button:hover {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+@media (max-width: 768px) {
+    .cta-form {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .form-fields-wrapper {
+        flex-direction: column;
+        width: 100%;
+        gap: 25px;
+    }
+
+    .cta-form .cta-button {
+        width: 100%;
+    }
+
+    .cta-form textarea.cta-input {
+        height: auto;
+        resize: vertical;
+    }
+}
