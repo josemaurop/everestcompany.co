@@ -175,6 +175,10 @@ h6 {
     .hero-subtitle {
         font-size: clamp(1.5rem, 5vw, 3rem);
     }
+
+    .hero-title img{
+        max-height: 150px !important
+    }
 }
 
 /* Section Headers */
